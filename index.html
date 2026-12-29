@@ -56,8 +56,8 @@ img{display:block;max-width:100%;user-select:none;object-fit:contain}
 .bar,main{width:min(100%,calc(var(--max) + 2 * var(--pad)));padding-inline:var(--pad);margin-inline:auto}
 main{padding-bottom:calc(48px + var(--safe) + var(--nav));outline:0;min-width:0}
 body:is([data-view=detail],[data-view=chat],[data-view=order]) main{padding-bottom:calc(119px + var(--safe))}
-.bar,.icons,.brand,.pageHeading,.query,.searchTop,.tools,.filters,.makerLine,.priceRow,.subHead,.wishHead,.wishDetail,.wishBottom,.tabs,.orderRow,.rule,.stat,.miniAccount,.guide,.chatItem,.sheetHead,.sheetFoot,.searchForm,.pick,.chips,.fieldGrid,.profile,.option,.tick,.matchRow,.estimate,.actions,.shortcuts,.mockToken,.notices li,.contact,.success,.byline,.navList,.specAsk,.quick,.appearanceOptions,.optionName,.sellerLine{display:flex;align-items:center}
-.bar,.pageHeading,.tools,.makerLine,.subHead,.wishHead,.wishDetail,.wishBottom,.rule,.miniAccount,.guide,.sheetHead,.pick,.option,.matchRow,.estimate,.specAsk{justify-content:space-between}
+.bar,.icons,.brand,.pageHeading,.query,.searchTop,.tools,.filters,.makerLine,.priceRow,.subHead,.wishHead,.wishDetail,.wishBottom,.tabs,.orderRow,.rule,.stat,.miniAccount,.chatItem,.sheetHead,.sheetFoot,.searchForm,.pick,.chips,.fieldGrid,.profile,.option,.tick,.matchRow,.estimate,.actions,.shortcuts,.mockToken,.notices li,.contact,.success,.byline,.navList,.specAsk,.quick,.appearanceOptions,.optionName,.sellerLine{display:flex;align-items:center}
+.bar,.pageHeading,.tools,.makerLine,.subHead,.wishHead,.wishDetail,.wishBottom,.rule,.miniAccount,.sheetHead,.pick,.option,.matchRow,.estimate,.specAsk{justify-content:space-between}
 /* 导航与标题 */
 #header{position:sticky;top:0;padding-top:var(--headsafe);z-index:9}
 #header,.bottom,.actionBar,.composer{background:var(--glass);-webkit-backdrop-filter:saturate(170%) blur(24px);backdrop-filter:saturate(170%) blur(24px)}
@@ -218,7 +218,7 @@ del{font-size:.83rem;color:var(--faint);text-decoration-thickness:1px;font-weigh
 .narrow,.detail,.conversation{max-width:var(--section);margin-inline:auto}
 .narrow,.detail,.conversation{padding:20px 0 24px}
 .narrow>.pageHeading{margin-top:11px}
-.overview,.guide,.productTop,.wish,.wishBar,.contact,.orderRow,.orderView,.specAsk{background:var(--surface);box-shadow:var(--softshadow);border-radius:var(--radius)}
+.overview,.productTop,.wish,.wishBar,.contact,.orderRow,.orderView,.specAsk{background:var(--surface);box-shadow:var(--softshadow);border-radius:var(--radius)}
 /* 同款比价 */
 .productTop{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 28px;align-items:center;padding:19px}
 .heroPicture{grid-column:1;grid-row:1/3;aspect-ratio:1;border-radius:17px}
@@ -274,12 +274,6 @@ del{font-size:.83rem;color:var(--faint);text-decoration-thickness:1px;font-weigh
 .shortcut:nth-child(2) span{background:linear-gradient(140deg,#ffbb4d,#ed7620)}
 .shortcut:nth-child(3) span{background:linear-gradient(140deg,#f98e91,#ee455b)}
 .shortcut:nth-child(4) span{background:linear-gradient(140deg,#ac8ef7,#774de4)}
-.guide{background:linear-gradient(106deg,#fff6dc,#ffe48c);color:#2b2009;overflow:hidden;padding:20px 30px;gap:14px;isolation:isolate}
-.guide h2{font-size:1.55rem}
-.guide p{margin:5px 0;font-size:.95rem;color:#594714}
-.guide .link{color:#764408}
-.guidePhoto{width:26%;max-width:218px;min-width:100px;mix-blend-mode:multiply}
-.guidePhoto img{max-height:147px;margin:auto}
 .wishBar{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:18px}
 .wishBar p{font-weight:550;text-wrap:balance}
 .wishBar .primary{flex:none}
@@ -576,11 +570,6 @@ input::-webkit-date-and-time-value{min-height:1.45em;text-align:left}
  .stats{margin-top:11px}
  .shortcut{font-size:.83rem}
  .shortcut span{width:47px;height:47px;border-radius:15px}
- .guide{padding:17px 16px 11px;gap:5px}
- .guide h2{font-size:1.14rem}
- .guide p{font-size:.84rem}
- .guidePhoto{min-width:88px;width:32%}
- .guide .link{font-size:.85rem}
  .quick{gap:4px;margin:20px 0}
  .home .subHead{margin:15px 0 9px}
  .wishBar{padding:13px 14px;gap:12px;font-size:.9rem}
@@ -684,8 +673,6 @@ input::-webkit-date-and-time-value{min-height:1.45em;text-align:left}
  .wishBottom>div{gap:6px}
  .wishBottom,.wishBottom .link{font-size:.76rem}
  .shortcut{font-size:.76rem}
- .guidePhoto{min-width:72px}
- .guide h2{font-size:1.02rem}
  .shortcut span{width:42px;height:42px}
  .lightButton{padding:0 10px}
  .shortcuts button{font-size:.745rem;padding-inline:7px}
@@ -784,7 +771,6 @@ main{container:content / inline-size}
   .rule dd{margin-left:auto}
   .matchRow{flex-wrap:wrap}
   .matchPrice{margin-left:auto}
-  .guidePhoto{display:none}
   .chatItem{position:static}
   .conversation{padding-bottom:136px}
   .wishDetail h3,.itemTitle h2{overflow-wrap:anywhere}
@@ -1220,7 +1206,6 @@ function dashboard(){
  '<div class="stats">'+[['我的收藏',saved.length,'saved',''],['我的在售',listings.filter(x=>x.mine&&available(x)).length,'walletTab','我卖的'],['我的求券',needs.filter(x=>x.mine).length,'myNeeds','']].map(([name,n,action,key])=>act(action,key,'<b>'+n+'</b><span>'+name+'</span>','stat')).join('')+'</div></div>';
  main.innerHTML='<section class="home">'+heading('首页',true)+account+
  '<div class="quick">'+[['go','market','Store','逛市场'],['createNeed','','HandCoins','发求券'],['sell','','TicketPlus','闲券转卖'],['calculator','','Calculator','到店比价']].map(([a,k,g,t])=>act(a,k,'<span>'+ic(g,24)+'</span>'+t,'shortcut')).join('')+'</div>'+
- '<div class="guide"><div><h2>到店了，哪张更省？</h2><p>带上账单，算算实际能省多少。</p>'+act('calculator','','打开比价工具 '+ic('ArrowRight',16),'link')+'</div><div class="guidePhoto">'+imageFor('family')+'</div></div>'+
  recentBlock+subHead('高折扣好券','查看全部','deals')+grid(low)+'<p class="fineprint">'+disclaimer+'</p></section>';
 }
 function product(id){
